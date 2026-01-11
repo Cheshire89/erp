@@ -1,1 +1,96 @@
 /* You can add global styles to this file, and also import other style files */
+@import "./styles/dialog";
+@import "@ng-select/ng-select/themes/default.theme.css";
+
+$theme: (
+  // Brand colors
+  "primary": #5b5fc7,
+  "primary-light": #e8e8f5,
+  "primary-dark": #4548a8,
+
+  // Status colors
+  "status-complete": #4ade80,
+  "status-complete-bg": #dcfce7,
+  "status-in-progress": #8b8fd8,
+  "status-in-progress-bg": #e0e1f5,
+  "status-blocked": #fb923c,
+  "status-blocked-bg": #fed7aa,
+  "status-open": #94a3b8,
+  "status-open-bg": #f1f5f9,
+
+  // Status color variants (tokens)
+  // -border: regular accent border
+  // -bg-light: light background tint
+  // -bg-dark: darker background tint (between accent and bg)
+  // -text: accent text color
+  "status-complete-border": #22c55e,
+  "status-complete-bg-light": #dcfce7,
+  "status-complete-bg-dark": #bbf7d0,
+  "status-complete-text": #15803d,
+
+  "status-in-progress-border": #5b5fc7,
+  "status-in-progress-bg-light": #f7f7fc,
+  "status-in-progress-bg-dark": #c7c9ee,
+  "status-in-progress-text": #4548a8,
+
+  "status-blocked-border": #fb923c,
+  "status-blocked-bg-light": #fed7aa,
+  "status-blocked-bg-dark": #fdba74,
+  "status-blocked-text": #c2410c,
+
+  "status-open-border": #94a3b8,
+  "status-open-bg-light": #f1f5f9,
+  "status-open-bg-dark": #e2e8f0,
+  "status-open-text": #475569,
+
+  // Background colors
+  "background": #ffffff,
+  "background-secondary": #f8fafc,
+  "background-tertiary": #f1f5f9,
+  "current-month-bg": #e8e8f5,
+
+  // Text colors
+  "text-primary": #1e293b,
+  "text-secondary": #64748b,
+  "text-tertiary": #94a3b8,
+  "text-on-primary": #ffffff,
+
+  // Border colors
+  "border": #e2e8f0,
+  "border-light": #f1f5f9,
+  "divider": #cbd5e1,
+
+  // Accent colors
+  "accent": #f56565,
+  "success": #4ade80,
+  "warning": #fb923c,
+  "error": #ef4444,
+  "info": #5b5fc7,
+
+  // Interactive states
+  "hover": #f8fafc,
+  "active": #e8e8f5,
+  "disabled": #e2e8f0,
+
+  // Shadows
+  "shadow-sm": 0 1px 2px 0 rgba(0, 0, 0, 0.05),
+  "shadow": 0 1px 3px 0 rgba(0, 0, 0, 0.1),
+  "shadow-md": 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+  "shadow-lg": 0 10px 15px -3px rgba(0, 0, 0, 0.1)
+);
+
+:root {
+  @each $name, $value in $theme {
+    --erp-#{$name}: #{$value};
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Circular-Std";
+}

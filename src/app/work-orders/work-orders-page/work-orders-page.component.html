@@ -1,0 +1,113 @@
+<div class="work-orders__container">
+  <div class="work-orders__header">
+    <h1 class="work-orders__title">Work Orders</h1>
+
+    <div class="work-orders__timescale" aria-label="Timescale">
+      <span class="work-orders__timescale-label">Timescale</span>
+
+      <ng-select
+        class="work-orders__timescale-select"
+        name="viewScale"
+        id="viewScale"
+        [clearable]="false"
+        [searchable]="false"
+        [ngModel]="viewScale$ | async"
+        (ngModelChange)="onScaleChange($event)"
+      >
+        @for (scale of viewScaleOptions; track scale) {
+        <ng-option [value]="scale">{{ scale | titlecase }}</ng-option>
+        }
+      </ng-select>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="grid__centers">
+      <div class="grid-header">Work Centers</div>
+      <ul class="grid__centers-list">
+        @for(center of workCenters$ | async; track center.id) {
+        <li
+          (click)="onCenterSelected(center)"
+          [class.selected]="(workCenter$ | async)?.id === center.id"
+        >
+          {{ center.name }}
+        </li>
+        }
+      </ul>
+    </div>
+
+    <div class="grid__timeline">
+      <div
+        class="grid__timeline-inner"
+        [style.--segment-width]="((segmentWidth$ | async) || 120) + 'px'"
+      >
+        @if (hoverAddPill !== null) {
+        <div
+          class="grid__hover-add-pill"
+          [style.left.px]="hoverAddPill.leftPx"
+          [style.top.px]="hoverAddPill.topPx"
+        >
+          Click to add dates
+        </div>
+        }
+
+        <div
+          class="grid__now-marker"
+          [style.left.px]="nowMarkerLeftPx$ | async"
+        ></div>
+        @if (segments$ | async; as segments) { @if (workCenters$ | async; as
+        centers) { @if (barsByCenter$ | async; as barsByCenter) { @if
+        (segmentWidth$ | async; as segmentWidth) {
+
+        <!-- Header row with segments -->
+        <div
+          class="grid__timeline-headers"
+          [style.width.px]="segments.length * segmentWidth"
+        >
+          @for(segment of segments; track segment.key) {
+          <div
+            class="grid__timeline-segment-header"
+            [style.width.px]="segmentWidth"
+          >
+            {{ segment.label }}
+          </div>
+          }
+        </div>
+
+        <!-- Data rows: one per center -->
+        @for(center of centers; track center.id) {
+        <div
+          class="grid__timeline-row"
+          [style.width.px]="segments.length * segmentWidth"
+          (mousemove)="
+            onTimelineRowMouseMove($event, center.id, segments, segmentWidth)
+          "
+          (mouseleave)="onTimelineRowMouseLeave()"
+          (click)="onTimelineRowClick($event, center, segments, segmentWidth)"
+        >
+          <!-- Background segments for grid lines -->
+          @for(segment of segments; track segment.key) {
+          <div
+            class="grid__timeline-segment-bg"
+            [style.width.px]="segmentWidth"
+          ></div>
+          }
+
+          <!-- Work order bars positioned absolutely across entire row -->
+          <div class="grid__timeline-row-bars">
+            @for(bar of (barsByCenter?.[center.id] ?? []); track bar.trackKey) {
+            <app-work-order-status-bar
+              [bar]="bar"
+              [openMenuKey]="openMenuKey"
+              (openMenuKeyChange)="openMenuKey = $event"
+              (edit)="onEdit($event)"
+              (delete)="onDelete($event)"
+            ></app-work-order-status-bar>
+            }
+          </div>
+        </div>
+        } } } } }
+      </div>
+    </div>
+  </div>
+</div>

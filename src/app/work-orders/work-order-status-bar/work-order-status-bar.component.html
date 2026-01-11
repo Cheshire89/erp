@@ -1,0 +1,30 @@
+<div
+  class="work-order-bar"
+  [ngClass]="{
+    complete: bar.order.status === 'complete',
+    'in-progress': bar.order.status === 'in progress',
+    blocked: bar.order.status === 'blocked',
+    open: bar.order.status === 'open'
+  }"
+  [style.left.px]="bar.leftPx"
+  [style.width.px]="bar.widthPx"
+  [style.top.px]="bar.topPx"
+>
+  <span class="work-order-bar__label">
+    {{ bar.order.title }}
+  </span>
+
+  <div class="work-order-bar__actions">
+    <span class="work-order-bar__status">
+      {{ bar.order.status }}
+    </span>
+    <app-work-order-edit-button
+      [order]="bar.order"
+      [menuKey]="bar.trackKey"
+      [openMenuKey]="openMenuKey"
+      (openMenuKeyChange)="openMenuKeyChange.emit($event)"
+      (edit)="onEdit($event)"
+      (delete)="onDelete($event)"
+    ></app-work-order-edit-button>
+  </div>
+</div>

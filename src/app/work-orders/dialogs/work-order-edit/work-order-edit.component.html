@@ -1,0 +1,86 @@
+<div class="wo-edit">
+  <header class="wo-edit__header">
+    <div class="wo-edit__titles">
+      <div class="wo-edit__title">Work Order Details</div>
+      <div class="wo-edit__subtitle">
+        Specify the dates, name and status for this order
+      </div>
+    </div>
+
+    <div class="wo-edit__header-actions">
+      <button
+        class="wo-btn wo-btn--secondary"
+        type="button"
+        (click)="onCancel()"
+      >
+        Cancel
+      </button>
+      <button
+        class="wo-btn wo-btn--primary"
+        type="button"
+        [disabled]="form.invalid"
+        (click)="onSubmit()"
+      >
+        {{ primaryCtaLabel }}
+      </button>
+    </div>
+  </header>
+
+  <form class="wo-edit__form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="wo-field">
+      <label class="wo-field__label" for="wo-title">Work Order Name</label>
+      <input
+        id="wo-title"
+        class="wo-input"
+        type="text"
+        placeholder="Acme Inc."
+        autocomplete="off"
+        formControlName="title"
+      />
+    </div>
+
+    <div class="wo-field">
+      <label class="wo-field__label" for="wo-status">Status</label>
+      <ng-select
+        id="wo-status"
+        class="wo-select"
+        [items]="statusOptions"
+        bindLabel="label"
+        bindValue="value"
+        [clearable]="false"
+        [searchable]="false"
+        formControlName="status"
+      >
+      </ng-select>
+    </div>
+
+    <div class="wo-field">
+      <label class="wo-field__label" for="wo-startDate">Start Date</label>
+      <input
+        id="wo-startDate"
+        class="wo-input"
+        type="text"
+        placeholder="DD.MM.YYYY"
+        autocomplete="off"
+        inputmode="numeric"
+        formControlName="startDate"
+      />
+    </div>
+
+    <div class="wo-field">
+      <label class="wo-field__label" for="wo-endDate">End Date</label>
+      <input
+        id="wo-endDate"
+        class="wo-input"
+        type="text"
+        placeholder="DD.MM.YYYY"
+        autocomplete="off"
+        inputmode="numeric"
+        formControlName="endDate"
+      />
+      @if (form.hasError('workOrderOverlap')) {
+      <div class="wo-error">Date range overlaps an existing work order.</div>
+      }
+    </div>
+  </form>
+</div>

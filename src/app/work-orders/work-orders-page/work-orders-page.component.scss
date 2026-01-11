@@ -1,0 +1,270 @@
+%grid-header {
+  background-color: var(--erp-background-secondary);
+  border-bottom: 1px solid var(--erp-border);
+  box-sizing: border-box;
+  padding: 5px 1rem;
+}
+
+%row {
+  height: 3rem;
+  display: flex;
+  justify-content: center;
+}
+
+.work-orders {
+  &__container {
+    padding: 2rem;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--erp-text-primary);
+    margin-bottom: 2rem;
+  }
+
+  &__timescale {
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    box-shadow: var(--erp-shadow-sm);
+    border: 1px solid var(--erp-border);
+    width: 250px;
+  }
+
+  &__timescale-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--erp-text-tertiary);
+    padding: 0 14px;
+    border-radius: 5;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    background: rgba(91, 95, 199, 0.06);
+  }
+
+  &__timescale-select {
+    min-width: 160px;
+  }
+
+  /* ng-select is not style-friendly with view encapsulation; these are scoped to this component.
+     Keep overrides tight to avoid affecting other selects. */
+  &__timescale ::ng-deep .ng-select-container {
+    min-height: 40px;
+    height: 40px;
+    border: none;
+    box-shadow: none;
+  }
+
+  &__timescale
+    ::ng-deep
+    .ng-select.ng-select-single
+    .ng-select-container
+    .ng-value-container {
+    padding-left: 8px;
+  }
+
+  &__timescale ::ng-deep .ng-select .ng-value {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--erp-primary);
+  }
+
+  &__timescale ::ng-deep .ng-select .ng-arrow-wrapper {
+    width: 12px;
+    padding-right: 8px;
+  }
+
+  &__timescale ::ng-deep .ng-select .ng-arrow {
+    border-color: var(--erp-primary) transparent transparent;
+    border-width: 4px 4px 0;
+  }
+
+  &__timescale ::ng-deep .ng-select.ng-select-opened > .ng-select-container {
+    background: transparent;
+  }
+
+  &__timescale ::ng-deep .ng-dropdown-panel {
+    border: 1px solid var(--erp-border);
+    border-radius: 14px;
+    box-shadow: var(--erp-shadow-lg);
+    overflow: hidden;
+  }
+
+  &__timescale ::ng-deep .ng-dropdown-panel .ng-dropdown-panel-items {
+    padding: 10px;
+    background: var(--erp-background);
+  }
+
+  &__timescale ::ng-deep .ng-option {
+    font-size: 12px;
+    line-height: 1.2;
+    padding: 14px 16px;
+    border-radius: 12px;
+    color: var(--erp-text-primary);
+  }
+
+  &__timescale ::ng-deep .ng-option.ng-option-marked,
+  &__timescale ::ng-deep .ng-option:hover {
+    background: var(--erp-hover);
+  }
+
+  &__timescale ::ng-deep .ng-option.ng-option-selected {
+    color: var(--erp-primary);
+    background: transparent;
+  }
+
+  @media (max-width: 900px) {
+    &__header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    &__title {
+      font-size: 48px;
+    }
+  }
+}
+
+.grid {
+  border: 1px solid #ccc;
+  overflow: visible;
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+
+  &-header {
+    @extend %grid-header;
+    margin-bottom: 1rem;
+  }
+
+  &__timeline {
+    height: calc(100vh - 200px);
+    overflow-x: auto;
+    overflow-y: visible;
+    flex: 1;
+    border: 1px solid var(--erp-border);
+
+    &-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 100%;
+      width: max-content;
+      min-width: 100%;
+      overflow: visible;
+      padding-right: 2rem;
+
+      /* Full-height vertical grid lines (uses the same segment width as headers/rows). */
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent,
+        transparent calc(var(--segment-width, 120px) - 1px),
+        var(--erp-border-light) calc(var(--segment-width, 120px) - 1px),
+        var(--erp-border-light) var(--segment-width, 120px)
+      );
+    }
+
+    .grid__now-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #5b5fc7;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .grid__hover-add-pill {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(91, 95, 199, 0.25);
+      border: 1px solid rgba(91, 95, 199, 0.35);
+      color: var(--erp-primary);
+      font-weight: 700;
+      font-size: 10px;
+      z-index: 5;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: var(--erp-box-shadow-sm);
+      backdrop-filter: blur(6px);
+    }
+
+    &-headers {
+      display: flex;
+      flex-direction: row;
+      flex-shrink: 0;
+      margin-bottom: 1rem;
+      z-index: 10;
+    }
+
+    &-segment-header {
+      @extend %grid-header;
+      flex-shrink: 0;
+      border-right: 1px solid var(--erp-border);
+    }
+
+    &-row {
+      display: flex;
+      flex-direction: row;
+      position: relative;
+      height: 3rem;
+      flex-shrink: 0;
+      //   border-bottom: 1px solid var(--erp-border-light);
+
+      &:hover {
+        background-color: var(--erp-status-in-progress-bg-light);
+      }
+    }
+
+    &-segment-bg {
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+
+    &-row-bars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: auto;
+    }
+  }
+
+  &__centers {
+    &-list {
+      margin-top: 1rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      li {
+        @extend %row;
+        padding: 0 1rem;
+        border-bottom: 1px solid var(--erp-border);
+        display: flex;
+        align-items: center;
+
+        &.selected {
+          background-color: var(--erp-active);
+          font-weight: bold;
+        }
+        &:hover {
+          cursor: pointer;
+          background-color: var(--erp-hover);
+        }
+      }
+    }
+  }
+}

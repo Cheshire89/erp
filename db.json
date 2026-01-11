@@ -1,0 +1,309 @@
+{
+  "centers": [
+    {
+      "id": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6",
+      "name": "Manufacturing Center - East",
+      "error": null
+    },
+    {
+      "id": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7",
+      "name": "Manufacturing Center - West",
+      "error": null
+    },
+    {
+      "id": "c3d4e5f6-a7b8-49c0-d1e2-f3a4b5c6d7e8",
+      "name": "Manufacturing Center - Central",
+      "error": null
+    }
+  ],
+  "workOrders": [
+    {
+      "id": "d4e5f6a7-b8c9-40d1-e2f3-a4b5c6d7e8f9",
+      "title": "Assembly Line Maintenance edit",
+      "startDate": "2026-01-09T07:00:00.000Z",
+      "endDate": "2026-01-10T07:00:00.000Z",
+      "status": "blocked",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    },
+    {
+      "id": "e5f6a7b8-c9d0-41e2-f3a4-b5c6d7e8f9a0",
+      "title": "Quality Control Inspection",
+      "startDate": "2026-01-11T08:00:00.000Z",
+      "endDate": "2026-01-15T16:00:00.000Z",
+      "status": "complete",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    },
+    {
+      "id": "f6a7b8c9-d0e1-42f3-a4b5-c6d7e8f9a0b1",
+      "title": "Equipment Calibration",
+      "startDate": "2026-01-13T07:00:00.000Z",
+      "endDate": "2026-01-20T18:00:00.000Z",
+      "status": "in progress",
+      "centerId": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7"
+    },
+    {
+      "id": "a7b8c9d0-e1f2-43a4-b5c6-d7e8f9a0b1c2",
+      "title": "Safety System Upgrade",
+      "startDate": "2026-01-16T08:00:00.000Z",
+      "endDate": "2026-01-23T17:00:00.000Z",
+      "status": "blocked",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    },
+    {
+      "id": "b8c9d0e1-f2a3-44b5-c6d7-e8f9a0b1c2d3",
+      "title": "Inventory Stock Count",
+      "startDate": "2026-01-18T06:00:00.000Z",
+      "endDate": "2026-01-25T15:00:00.000Z",
+      "status": "in progress",
+      "centerId": "c3d4e5f6-a7b8-49c0-d1e2-f3a4b5c6d7e8"
+    },
+    {
+      "id": "c9d0e1f2-a3b4-45c6-d7e8-f9a0b1c2d3e4",
+      "title": "Conveyor Belt Replacement",
+      "startDate": "2026-01-21T08:00:00.000Z",
+      "endDate": "2026-01-29T17:00:00.000Z",
+      "status": "in progress",
+      "centerId": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7"
+    },
+    {
+      "id": "d0e1f2a3-b4c5-46d7-e8f9-a0b1c2d3e4f5",
+      "title": "HVAC System Inspection",
+      "startDate": "2026-01-24T07:00:00.000Z",
+      "endDate": "2026-01-31T16:00:00.000Z",
+      "status": "open",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    },
+    {
+      "id": "e1f2a3b4-c5d6-47e8-f9a0-b1c2d3e4f5a6",
+      "title": "Electrical Panel Maintenance",
+      "startDate": "2026-01-26T09:00:00.000Z",
+      "endDate": "2026-02-05T17:00:00.000Z",
+      "status": "blocked",
+      "centerId": "c3d4e5f6-a7b8-49c0-d1e2-f3a4b5c6d7e8"
+    },
+    {
+      "id": "f2a3b4c5-d6e7-48f9-a0b1-c2d3e4f5a6b7",
+      "title": "Forklift Annual Service",
+      "startDate": "2026-01-30T08:00:00.000Z",
+      "endDate": "2026-02-08T16:00:00.000Z",
+      "status": "open",
+      "centerId": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7"
+    },
+    {
+      "id": "a3b4c5d6-e7f8-49a0-b1c2-d3e4f5a6b7c8",
+      "title": "Fire Suppression Test",
+      "startDate": "2026-02-01T07:00:00.000Z",
+      "endDate": "2026-02-07T15:00:00.000Z",
+      "status": "open",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    },
+    {
+      "id": "b4c5d6e7-f8a9-40b1-c2d3-e4f5a6b7c8d9",
+      "title": "Robotics Programming Update",
+      "startDate": "2026-02-09T08:00:00.000Z",
+      "endDate": "2026-02-18T17:00:00.000Z",
+      "status": "in progress",
+      "centerId": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7"
+    },
+    {
+      "id": "c5d6e7f8-a9b0-41c2-d3e4-f5a6b7c8d9e0",
+      "title": "Warehouse Floor Repair",
+      "startDate": "2026-02-06T06:00:00.000Z",
+      "endDate": "2026-02-15T18:00:00.000Z",
+      "status": "open",
+      "centerId": "c3d4e5f6-a7b8-49c0-d1e2-f3a4b5c6d7e8"
+    },
+    {
+      "id": "d6e7f8a9-b0c1-42d3-e4f5-a6b7c8d9e0f1",
+      "title": "Compressed Air System Check",
+      "startDate": "2026-02-08T09:00:00.000Z",
+      "endDate": "2026-02-15T16:00:00.000Z",
+      "status": "in progress",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    },
+    {
+      "id": "e7f8a9b0-c1d2-43e4-f5a6-b7c8d9e0f1a2",
+      "title": "Loading Dock Renovation",
+      "startDate": "2026-02-19T07:00:00.000Z",
+      "endDate": "2026-03-01T17:00:00.000Z",
+      "status": "blocked",
+      "centerId": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7"
+    },
+    {
+      "id": "f8a9b0c1-d2e3-44f5-a6b7-c8d9e0f1a2b3",
+      "title": "Emergency Generator Test",
+      "startDate": "2026-02-16T08:00:00.000Z",
+      "endDate": "2026-02-22T15:00:00.000Z",
+      "status": "open",
+      "centerId": "c3d4e5f6-a7b8-49c0-d1e2-f3a4b5c6d7e8"
+    },
+    {
+      "id": "a9b0c1d2-e3f4-45a6-b7c8-d9e0f1a2b3c4",
+      "title": "Chemical Storage Audit",
+      "startDate": "2026-02-16T09:00:00.000Z",
+      "endDate": "2026-02-24T16:00:00.000Z",
+      "status": "in progress",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    },
+    {
+      "id": "b0c1d2e3-f4a5-46b7-c8d9-e0f1a2b3c4d5",
+      "title": "Overhead Crane Certification",
+      "startDate": "2026-03-02T07:00:00.000Z",
+      "endDate": "2026-03-10T17:00:00.000Z",
+      "status": "open",
+      "centerId": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7"
+    },
+    {
+      "id": "c1d2e3f4-a5b6-47c8-d9e0-f1a2b3c4d5e6",
+      "title": "Waste Management System Review",
+      "startDate": "2026-02-23T08:00:00.000Z",
+      "endDate": "2026-03-04T16:00:00.000Z",
+      "status": "in progress",
+      "centerId": "c3d4e5f6-a7b8-49c0-d1e2-f3a4b5c6d7e8"
+    },
+    {
+      "id": "d2e3f4a5-b6c7-48d9-e0f1-a2b3c4d5e6f7",
+      "title": "Network Infrastructure Upgrade",
+      "startDate": "2026-02-25T06:00:00.000Z",
+      "endDate": "2026-03-07T18:00:00.000Z",
+      "status": "blocked",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    },
+    {
+      "id": "e3f4a5b6-c7d8-49e0-f1a2-b3c4d5e6f7a8",
+      "title": "Production Line Reconfiguration",
+      "startDate": "2026-03-11T08:00:00.000Z",
+      "endDate": "2026-03-22T17:00:00.000Z",
+      "status": "open",
+      "centerId": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7"
+    },
+    {
+      "id": "f4a5b6c7-d8e9-40f1-a2b3-c4d5e6f7a8b9",
+      "title": "Water Treatment System Service",
+      "startDate": "2026-03-05T09:00:00.000Z",
+      "endDate": "2026-03-12T15:00:00.000Z",
+      "status": "in progress",
+      "centerId": "c3d4e5f6-a7b8-49c0-d1e2-f3a4b5c6d7e8"
+    },
+    {
+      "id": "a5b6c7d8-e9f0-41a2-b3c4-d5e6f7a8b9c0",
+      "title": "Security Camera Installation",
+      "startDate": "2026-03-08T07:00:00.000Z",
+      "endDate": "2026-03-17T16:00:00.000Z",
+      "status": "open",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    },
+    {
+      "id": "b6c7d8e9-f0a1-42b3-c4d5-e6f7a8b9c0d1",
+      "title": "Paint Booth Filter Replacement",
+      "startDate": "2026-03-23T08:00:00.000Z",
+      "endDate": "2026-03-28T17:00:00.000Z",
+      "status": "in progress",
+      "centerId": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7"
+    },
+    {
+      "id": "c7d8e9f0-a1b2-43c4-d5e6-f7a8b9c0d1e2",
+      "title": "Pneumatic System Overhaul",
+      "startDate": "2026-03-13T06:00:00.000Z",
+      "endDate": "2026-03-23T18:00:00.000Z",
+      "status": "blocked",
+      "centerId": "c3d4e5f6-a7b8-49c0-d1e2-f3a4b5c6d7e8"
+    },
+    {
+      "id": "d8e9f0a1-b2c3-44d5-e6f7-a8b9c0d1e2f3",
+      "title": "Environmental Compliance Audit",
+      "startDate": "2026-03-18T09:00:00.000Z",
+      "endDate": "2026-03-25T16:00:00.000Z",
+      "status": "open",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    },
+    {
+      "id": "e9f0a1b2-c3d4-45e6-f7a8-b9c0d1e2f3a4",
+      "title": "Lighting System LED Conversion",
+      "startDate": "2026-03-29T08:00:00.000Z",
+      "endDate": "2026-04-08T17:00:00.000Z",
+      "status": "in progress",
+      "centerId": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7"
+    },
+    {
+      "id": "f0a1b2c3-d4e5-46f7-a8b9-c0d1e2f3a4b5",
+      "title": "Machine Tool Calibration",
+      "startDate": "2026-03-24T07:00:00.000Z",
+      "endDate": "2026-03-31T15:00:00.000Z",
+      "status": "open",
+      "centerId": "c3d4e5f6-a7b8-49c0-d1e2-f3a4b5c6d7e8"
+    },
+    {
+      "id": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c7",
+      "title": "Pallet Racking Inspection",
+      "startDate": "2026-03-26T08:00:00.000Z",
+      "endDate": "2026-04-03T16:00:00.000Z",
+      "status": "in progress",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    },
+    {
+      "id": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d8",
+      "title": "Coolant System Flush",
+      "startDate": "2026-04-09T09:00:00.000Z",
+      "endDate": "2026-04-16T17:00:00.000Z",
+      "status": "open",
+      "centerId": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7"
+    },
+    {
+      "id": "c3d4e5f6-a7b8-49c0-d1e2-f3a4b5c6d7e9",
+      "title": "Access Control System Upgrade",
+      "startDate": "2026-04-01T07:00:00.000Z",
+      "endDate": "2026-04-11T18:00:00.000Z",
+      "status": "blocked",
+      "centerId": "c3d4e5f6-a7b8-49c0-d1e2-f3a4b5c6d7e8"
+    },
+    {
+      "id": "d4e5f6a7-b8c9-40d1-e2f3-a4b5c6d7e8f0",
+      "title": "Dust Collection System Maintenance",
+      "startDate": "2026-04-04T08:00:00.000Z",
+      "endDate": "2026-04-11T16:00:00.000Z",
+      "status": "in progress",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    },
+    {
+      "id": "e5f6a7b8-c9d0-41e2-f3a4-b5c6d7e8f9a1",
+      "title": "Hydraulic Press Repair",
+      "startDate": "2026-04-17T06:00:00.000Z",
+      "endDate": "2026-04-25T15:00:00.000Z",
+      "status": "open",
+      "centerId": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7"
+    },
+    {
+      "id": "f6a7b8c9-d0e1-42f3-a4b5-c6d7e8f9a0b2",
+      "title": "Emergency Exit Route Marking",
+      "startDate": "2026-04-12T09:00:00.000Z",
+      "endDate": "2026-04-19T17:00:00.000Z",
+      "status": "in progress",
+      "centerId": "c3d4e5f6-a7b8-49c0-d1e2-f3a4b5c6d7e8"
+    },
+    {
+      "id": "a7b8c9d0-e1f2-43a4-b5c6-d7e8f9a0b1c3",
+      "title": "Battery Charging Station Setup",
+      "startDate": "2026-04-12T08:00:00.000Z",
+      "endDate": "2026-04-19T16:00:00.000Z",
+      "status": "open",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    },
+    {
+      "id": "b8c9d0e1-f2a3-44b5-c6d7-e8f9a0b1c2d4",
+      "title": "Scrap Material Processing",
+      "startDate": "2026-04-26T07:00:00.000Z",
+      "endDate": "2026-05-04T18:00:00.000Z",
+      "status": "in progress",
+      "centerId": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7"
+    },
+    {
+      "id": "91af",
+      "title": "Test",
+      "status": "in progress",
+      "startDate": "2026-01-06T07:00:00.000Z",
+      "endDate": "2026-01-07T07:00:00.000Z",
+      "centerId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+    }
+  ]
+}

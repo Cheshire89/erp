@@ -1,0 +1,36 @@
+<button
+  class="work-order-bar__button"
+  type="button"
+  aria-haspopup="menu"
+  [attr.aria-expanded]="isOpen"
+  (click)="toggleMenu($event)"
+>
+  <span>&bull;</span>
+  <span>&bull;</span>
+  <span>&bull;</span>
+</button>
+
+@if (isOpen) {
+<div
+  class="work-order-bar__menu"
+  role="menu"
+  (click)="$event.stopPropagation()"
+>
+  <button
+    class="work-order-bar__menu-item"
+    type="button"
+    role="menuitem"
+    (click)="onEdit($event)"
+  >
+    Edit
+  </button>
+  <button
+    class="work-order-bar__menu-item danger"
+    type="button"
+    role="menuitem"
+    (click)="onDelete($event)"
+  >
+    Delete
+  </button>
+</div>
+}

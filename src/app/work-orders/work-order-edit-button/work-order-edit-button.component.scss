@@ -1,0 +1,57 @@
+:host {
+  display: inline-flex;
+}
+
+.work-order-bar__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 8px;
+  border: 0;
+  background: var(--erp-background-secondary);
+  border-radius: 8px;
+  transition: background-color 120ms ease;
+
+  span:not(:last-child) {
+    margin-right: 1px;
+  }
+
+  &:hover {
+    background-color: var(--erp-hover);
+  }
+}
+
+.work-order-bar__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 250px;
+  background: var(--erp-background);
+  border: 1px solid var(--erp-border);
+  border-radius: 12px;
+  box-shadow: var(--erp-shadow-md);
+  padding: 16px;
+  z-index: 20;
+}
+
+.work-order-bar__menu-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  display: block;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  padding: 10px 0;
+  color: var(--erp-text-primary);
+  cursor: pointer;
+
+  &:hover {
+    background-color: transparent;
+  }
+
+  &.danger {
+    color: var(--erp-primary);
+  }
+}
